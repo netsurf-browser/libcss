@@ -176,6 +176,66 @@ uint8_t css_computed_border_left_width(
 		const css_computed_style *style,
 		css_fixed *length, css_unit *unit);
 
+/**
+ * Get a top border width in device pixels.
+ *
+ * \param[in]  style     A computed style.
+ * \param[in]  unit_ctx  Unit conversion context.
+ * \param[out] px_out    Returns the border width in device pixels if and
+ *                       only if the call returns CSS_BORDER_WIDTH_WIDTH.
+ * \return CSS_BORDER_WIDTH_WIDTH, or CSS_BORDER_WIDTH_INHERIT for a style
+ *         that has not been composed.
+ */
+uint8_t css_computed_border_top_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out);
+
+/**
+ * Get a right border width in device pixels.
+ *
+ * \param[in]  style     A computed style.
+ * \param[in]  unit_ctx  Unit conversion context.
+ * \param[out] px_out    Returns the border width in device pixels if and
+ *                       only if the call returns CSS_BORDER_WIDTH_WIDTH.
+ * \return CSS_BORDER_WIDTH_WIDTH, or CSS_BORDER_WIDTH_INHERIT for a style
+ *         that has not been composed.
+ */
+uint8_t css_computed_border_right_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out);
+
+/**
+ * Get a bottom border width in device pixels.
+ *
+ * \param[in]  style     A computed style.
+ * \param[in]  unit_ctx  Unit conversion context.
+ * \param[out] px_out    Returns the border width in device pixels if and
+ *                       only if the call returns CSS_BORDER_WIDTH_WIDTH.
+ * \return CSS_BORDER_WIDTH_WIDTH, or CSS_BORDER_WIDTH_INHERIT for a style
+ *         that has not been composed.
+ */
+uint8_t css_computed_border_bottom_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out);
+
+/**
+ * Get a left border width in device pixels.
+ *
+ * \param[in]  style     A computed style.
+ * \param[in]  unit_ctx  Unit conversion context.
+ * \param[out] px_out    Returns the border width in device pixels if and
+ *                       only if the call returns CSS_BORDER_WIDTH_WIDTH.
+ * \return CSS_BORDER_WIDTH_WIDTH, or CSS_BORDER_WIDTH_INHERIT for a style
+ *         that has not been composed.
+ */
+uint8_t css_computed_border_left_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out);
+
 uint8_t css_computed_background_image(
 		const css_computed_style *style,
 		lwc_string **url);

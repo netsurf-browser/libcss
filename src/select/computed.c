@@ -445,6 +445,99 @@ uint8_t css_computed_border_left_width(const css_computed_style *style,
 	return get_border_left_width(style, length, unit);
 }
 
+/**
+ * Get a border width in device pixels, snapped as a border width.
+ *
+ * \param[in]  style        A computed style.
+ * \param[in]  unit_ctx     Unit conversion context.
+ * \param[in]  get_width    Getter for the border side's width.
+ * \param[in]  border_style The border side's style.
+ * \param[out] px_out       Returns the width in device pixels if and only
+ *                          if the call returns CSS_BORDER_WIDTH_WIDTH.
+ * \return CSS_BORDER_WIDTH_WIDTH or CSS_BORDER_WIDTH_INHERIT.
+ */
+static uint8_t css_computed__border_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		uint8_t (*get_width)(const css_computed_style *style,
+				css_fixed *len, css_unit *unit),
+		uint8_t border_style,
+		int *px_out)
+{
+	css_unit unit = CSS_UNIT_PX;
+	css_fixed length = 0;
+	css_fixed px;
+	uint8_t type;
+
+	type = get_width(style, &length, &unit);
+	if (type != CSS_BORDER_WIDTH_WIDTH) {
+		/* Keywords are resolved when the style is computed, so
+		 * this is an uncomposed style. */
+		return type;
+	}
+
+	if (border_style == CSS_BORDER_STYLE_NONE ||
+	    border_style == CSS_BORDER_STYLE_HIDDEN) {
+		*px_out = 0;
+		return type;
+	}
+
+	px = css_unit_len2device_px(style, unit_ctx, length, unit);
+	if (px <= 0) {
+		*px_out = 0;
+	} else if (px < F_1) {
+		*px_out = 1;
+	} else {
+		*px_out = FIXTOINT(px);
+	}
+
+	return type;
+}
+
+uint8_t css_computed_border_top_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out)
+{
+	return css_computed__border_width_px(style, unit_ctx,
+			get_border_top_width,
+			get_border_top_style(style),
+			px_out);
+}
+
+uint8_t css_computed_border_right_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out)
+{
+	return css_computed__border_width_px(style, unit_ctx,
+			get_border_right_width,
+			get_border_right_style(style),
+			px_out);
+}
+
+uint8_t css_computed_border_bottom_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out)
+{
+	return css_computed__border_width_px(style, unit_ctx,
+			get_border_bottom_width,
+			get_border_bottom_style(style),
+			px_out);
+}
+
+uint8_t css_computed_border_left_width_px(
+		const css_computed_style *style,
+		const css_unit_ctx *unit_ctx,
+		int *px_out)
+{
+	return css_computed__border_width_px(style, unit_ctx,
+			get_border_left_width,
+			get_border_left_style(style),
+			px_out);
+}
+
 uint8_t css_computed_background_image(const css_computed_style *style,
 		lwc_string **url)
 {
