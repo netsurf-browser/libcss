@@ -22,10 +22,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -134,10 +134,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -246,10 +246,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -358,10 +358,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -470,10 +470,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -582,10 +582,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -694,10 +694,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -806,10 +806,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -918,10 +918,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto
@@ -1030,10 +1030,10 @@ border-top-style: none
 border-right-style: none
 border-bottom-style: none
 border-left-style: none
-border-top-width: 2px
-border-right-width: 2px
-border-bottom-width: 2px
-border-left-width: 2px
+border-top-width: 0 pixels
+border-right-width: 0 pixels
+border-bottom-width: 0 pixels
+border-left-width: 0 pixels
 bottom: auto
 box-sizing: content-box
 break-after: auto

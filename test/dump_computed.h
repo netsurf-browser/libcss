@@ -688,7 +688,11 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 	*len -= wrote;
 
 	/* border-top-width */
+#ifdef USE_DEVICE
+	val = css_computed_border_top_width_px(style, unit_ctx, &pixels);
+#else
 	val = css_computed_border_top_width(style, &len1, &unit1);
+#endif
 	switch (val) {
 	case CSS_BORDER_WIDTH_INHERIT:
 		wrote = snprintf(ptr, *len, "border-top-width: inherit\n");
@@ -707,9 +711,19 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 		ptr += wrote;
 		*len -= wrote;
 
+#ifdef USE_DEVICE
+		wrote = dump_css_number(INTTOFIX(pixels), ptr, *len);
+		ptr += wrote;
+		*len -= wrote;
+
+		wrote = snprintf(ptr, *len, " pixels");
+		ptr += wrote;
+		*len -= wrote;
+#else
 		wrote = dump_css_unit(len1, unit1, ptr, *len);
 		ptr += wrote;
 		*len -= wrote;
+#endif
 
 		wrote = snprintf(ptr, *len, "\n");
 		break;
@@ -721,7 +735,11 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 	*len -= wrote;
 
 	/* border-right-width */
+#ifdef USE_DEVICE
+	val = css_computed_border_right_width_px(style, unit_ctx, &pixels);
+#else
 	val = css_computed_border_right_width(style, &len1, &unit1);
+#endif
 	switch (val) {
 	case CSS_BORDER_WIDTH_INHERIT:
 		wrote = snprintf(ptr, *len, "border-right-width: inherit\n");
@@ -740,9 +758,19 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 		ptr += wrote;
 		*len -= wrote;
 
+#ifdef USE_DEVICE
+		wrote = dump_css_number(INTTOFIX(pixels), ptr, *len);
+		ptr += wrote;
+		*len -= wrote;
+
+		wrote = snprintf(ptr, *len, " pixels");
+		ptr += wrote;
+		*len -= wrote;
+#else
 		wrote = dump_css_unit(len1, unit1, ptr, *len);
 		ptr += wrote;
 		*len -= wrote;
+#endif
 
 		wrote = snprintf(ptr, *len, "\n");
 		break;
@@ -754,7 +782,11 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 	*len -= wrote;
 
 	/* border-bottom-width */
+#ifdef USE_DEVICE
+	val = css_computed_border_bottom_width_px(style, unit_ctx, &pixels);
+#else
 	val = css_computed_border_bottom_width(style, &len1, &unit1);
+#endif
 	switch (val) {
 	case CSS_BORDER_WIDTH_INHERIT:
 		wrote = snprintf(ptr, *len, "border-bottom-width: inherit\n");
@@ -773,9 +805,19 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 		ptr += wrote;
 		*len -= wrote;
 
+#ifdef USE_DEVICE
+		wrote = dump_css_number(INTTOFIX(pixels), ptr, *len);
+		ptr += wrote;
+		*len -= wrote;
+
+		wrote = snprintf(ptr, *len, " pixels");
+		ptr += wrote;
+		*len -= wrote;
+#else
 		wrote = dump_css_unit(len1, unit1, ptr, *len);
 		ptr += wrote;
 		*len -= wrote;
+#endif
 
 		wrote = snprintf(ptr, *len, "\n");
 		break;
@@ -787,7 +829,11 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 	*len -= wrote;
 
 	/* border-left-width */
+#ifdef USE_DEVICE
+	val = css_computed_border_left_width_px(style, unit_ctx, &pixels);
+#else
 	val = css_computed_border_left_width(style, &len1, &unit1);
+#endif
 	switch (val) {
 	case CSS_BORDER_WIDTH_INHERIT:
 		wrote = snprintf(ptr, *len, "border-left-width: inherit\n");
@@ -806,9 +852,19 @@ static void dump_computed_style(const css_computed_style *style, char *buf,
 		ptr += wrote;
 		*len -= wrote;
 
+#ifdef USE_DEVICE
+		wrote = dump_css_number(INTTOFIX(pixels), ptr, *len);
+		ptr += wrote;
+		*len -= wrote;
+
+		wrote = snprintf(ptr, *len, " pixels");
+		ptr += wrote;
+		*len -= wrote;
+#else
 		wrote = dump_css_unit(len1, unit1, ptr, *len);
 		ptr += wrote;
 		*len -= wrote;
+#endif
 
 		wrote = snprintf(ptr, *len, "\n");
 		break;
