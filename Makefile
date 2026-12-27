@@ -6,7 +6,7 @@
 
 # Component settings
 COMPONENT := css
-COMPONENT_VERSION := 0.9.2
+COMPONENT_VERSION := 0.9.3
 # Default to a static library
 COMPONENT_TYPE ?= lib-static
 
