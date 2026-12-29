@@ -1791,3 +1791,45 @@
 |  min-width: auto !important
 |  min-height: auto !important
 #reset
+
+#data
+* { flex: 1 initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { flex: 1 revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { flex: 1 unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { flex-flow: row initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { flex-flow: row revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { flex-flow: row unset; }
+#errors
+#expected
+| *
+#reset

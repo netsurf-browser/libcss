@@ -27,3 +27,4 @@ units.dat			Length unit tests
 dodgy-media-block.dat		Media block with incomplete ruleset
 svg.dat				SVG property tests
 calc.dat			calc() tests
+text.dat			Text property tests

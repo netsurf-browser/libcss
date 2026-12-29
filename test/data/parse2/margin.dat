@@ -311,4 +311,23 @@
 |  margin-left: inherit
 #reset
 
+#data
+* { margin: 1px initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { margin: 1px revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { margin: 1px unset; }
+#errors
+#expected
+| *
+#reset

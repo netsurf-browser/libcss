@@ -764,4 +764,65 @@
 | *
 #reset
 
+#data
+* { font: 12px initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { font: 12px revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: 12px unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: italic initial 12px serif; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: italic revert 12px serif; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: italic unset 12px serif; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: 12px / initial serif; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: 12px / revert serif; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { font: 12px / unset serif; }
+#errors
+#expected
+| *
+#reset

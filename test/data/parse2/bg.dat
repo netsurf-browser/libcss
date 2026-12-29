@@ -273,3 +273,23 @@
 | *
 #reset
 
+#data
+* { background: red initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { background: red revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { background: red unset; }
+#errors
+#expected
+| *
+#reset

@@ -1340,3 +1340,45 @@
 #expected
 | *
 #reset
+
+#data
+* { columns: 2 initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { columns: 2 revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { columns: 2 unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { column-rule: thin initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { column-rule: thin revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { column-rule: thin unset; }
+#errors
+#expected
+| *
+#reset
