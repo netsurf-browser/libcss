@@ -10,15 +10,6 @@
 
 #include "parse/language.h"
 
-static inline bool is_css_inherit(css_language *c, const css_token *token)
-{
-	bool match;
-	return ((token->type == CSS_TOKEN_IDENT) &&
-		(lwc_string_caseless_isequal(
-			token->idata, c->strings[INHERIT],
-			&match) == lwc_error_ok && match));
-}
-
 static inline enum flag_value get_css_flag_value(
 		css_language *c,
 		const css_token *token)
@@ -46,6 +37,13 @@ static inline enum flag_value get_css_flag_value(
 	}
 
 	return FLAG_VALUE__NONE;
+}
+
+static inline bool is_css_flag_value(
+		css_language *c,
+		const css_token *token)
+{
+	return get_css_flag_value(c, token) != FLAG_VALUE__NONE;
 }
 
 enum border_side_e { BORDER_SIDE_TOP = 0, BORDER_SIDE_RIGHT = 1, BORDER_SIDE_BOTTOM = 2, BORDER_SIDE_LEFT = 3 };

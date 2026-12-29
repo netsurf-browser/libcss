@@ -75,7 +75,7 @@ css_error css__parse_padding(css_language *c,
 	do {
 		prev_ctx = *ctx;
 
-		if ((token != NULL) && is_css_inherit(c, token)) {
+		if ((token != NULL) && is_css_flag_value(c, token)) {
 			*ctx = orig_ctx;
 			return CSS_INVALID;
 		}

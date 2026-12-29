@@ -139,22 +139,28 @@ css_error css__parse_border_side(css_language *c,
 	css_style *color_style;
 	css_style *style_style;
 	css_style *width_style;
+	enum flag_value flag_value;
 
-	/* Firstly, handle inherit */
+	/* Firstly, handle CSS-wide keywords */
 	token = parserutils_vector_peek(vector, *ctx);
 	if (token == NULL)
 		return CSS_INVALID;
 
-	if (is_css_inherit(c, token)) {
-		error = css_stylesheet_style_inherit(result, CSS_PROP_BORDER_TOP_COLOR + side);
+	flag_value = get_css_flag_value(c, token);
+
+	if (flag_value != FLAG_VALUE__NONE) {
+		error = css_stylesheet_style_flag_value(result, flag_value,
+				CSS_PROP_BORDER_TOP_COLOR + side);
 		if (error != CSS_OK)
 			return error;
 
-		error = css_stylesheet_style_inherit(result, CSS_PROP_BORDER_TOP_STYLE + side);
+		error = css_stylesheet_style_flag_value(result, flag_value,
+				CSS_PROP_BORDER_TOP_STYLE + side);
 		if (error != CSS_OK)
 			return error;
 
-		error = css_stylesheet_style_inherit(result, CSS_PROP_BORDER_TOP_WIDTH + side);
+		error = css_stylesheet_style_flag_value(result, flag_value,
+				CSS_PROP_BORDER_TOP_WIDTH + side);
 		if (error == CSS_OK)
 			parserutils_vector_iterate(vector, ctx);
 
@@ -184,9 +190,9 @@ css_error css__parse_border_side(css_language *c,
 		prev_ctx = *ctx;
 		error = CSS_OK;
 
-		/* Ensure that we're not about to parse another inherit */
+		/* CSS-wide keywords can't be mixed with other values */
 		token = parserutils_vector_peek(vector, *ctx);
-		if (token != NULL && is_css_inherit(c, token)) {
+		if (token != NULL && is_css_flag_value(c, token)) {
 			error = CSS_INVALID;
 			goto css__parse_border_side_cleanup;
 		}

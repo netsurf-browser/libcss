@@ -92,9 +92,9 @@ css_error css__parse_column_rule(css_language *c,
 		prev_ctx = *ctx;
 		error = CSS_OK;
 
-		/* Ensure that we're not about to parse another inherit */
+		/* CSS-wide keywords can't be mixed with other values */
 		token = parserutils_vector_peek(vector, *ctx);
-		if (token != NULL && is_css_inherit(c, token)) {
+		if (token != NULL && is_css_flag_value(c, token)) {
 			error = CSS_INVALID;
 			goto css__parse_column_rule_cleanup;
 		}

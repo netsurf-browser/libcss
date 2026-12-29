@@ -123,7 +123,7 @@ css_error css__parse_background(css_language *c,
 		prev_ctx = *ctx;
 		error = CSS_OK;
 
-		if (is_css_inherit(c, token)) {
+		if (is_css_flag_value(c, token)) {
 			error = CSS_INVALID;
 			goto css__parse_background_cleanup;
 		}
