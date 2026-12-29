@@ -78,8 +78,8 @@ css_error css__parse_columns(css_language *c,
 		prev_ctx = *ctx;
 		error = CSS_OK;
 
-		if (is_css_inherit(c, token)) {
-			/* Can't have another inherit */
+		if (is_css_flag_value(c, token)) {
+			/* CSS-wide keywords can't be mixed with other values */
 			error = CSS_INVALID;
 			goto css__parse_columns_cleanup;
 		}

@@ -38,7 +38,7 @@ css_error css__parse_text_decoration(css_language *c,
 	bool match = false;
 
 	/* IDENT([ underline || overline || line-through || blink ])
-	 * | IDENT (none, inherit) */
+	 * | IDENT (none, inherit, initial, revert, unset) */
 	token = parserutils_vector_iterate(vector, ctx);
 	if ((token == NULL) || (token->type != CSS_TOKEN_IDENT) ) {
 		*ctx = orig_ctx;
@@ -47,9 +47,7 @@ css_error css__parse_text_decoration(css_language *c,
 
 	flag_value = get_css_flag_value(c, token);
 
-	if (lwc_string_caseless_isequal(token->idata,
-			c->strings[INHERIT],
-			&match) == lwc_error_ok && match) {
+	if (flag_value != FLAG_VALUE__NONE) {
 		error = css_stylesheet_style_flag_value(result, flag_value,
 				CSS_PROP_TEXT_DECORATION);
 

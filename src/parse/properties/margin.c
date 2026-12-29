@@ -77,9 +77,7 @@ css_error css__parse_margin(css_language *c,
 	do {
 		prev_ctx = *ctx;
 
-		flag_value = get_css_flag_value(c, token);
-
-		if ((token != NULL) && flag_value != FLAG_VALUE__NONE) {
+		if ((token != NULL) && is_css_flag_value(c, token)) {
 			*ctx = orig_ctx;
 			return CSS_INVALID;
 		}
