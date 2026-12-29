@@ -1,0 +1,59 @@
+#data
+* { text-decoration: inherit; }
+#errors
+#expected
+| *
+|  text-decoration: inherit
+#reset
+
+#data
+* { text-decoration: initial; }
+#errors
+#expected
+| *
+|  text-decoration: initial
+#reset
+
+#data
+* { text-decoration: revert; }
+#errors
+#expected
+| *
+|  text-decoration: revert
+#reset
+
+#data
+* { text-decoration: unset; }
+#errors
+#expected
+| *
+|  text-decoration: unset
+#reset
+
+#data
+* { text-decoration: underline inherit; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { text-decoration: underline initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { text-decoration: underline revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { text-decoration: underline unset; }
+#errors
+#expected
+| *
+#reset

@@ -546,6 +546,23 @@
 | *
 #reset
 
+#data
+* { list-style: square initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { list-style: square revert; }
+#errors
+#expected
+| *
+#reset
 
-
+#data
+* { list-style: square unset; }
+#errors
+#expected
+| *
+#reset

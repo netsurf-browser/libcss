@@ -730,9 +730,23 @@
 |  outline-color: #ffff0000 !important
 #reset
 
+#data
+* { outline: thin initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { outline: thin revert; }
+#errors
+#expected
+| *
+#reset
 
-
-
-
-
+#data
+* { outline: thin unset; }
+#errors
+#expected
+| *
+#reset

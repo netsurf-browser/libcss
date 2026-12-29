@@ -249,4 +249,23 @@
 |  padding-left: inherit
 #reset
 
+#data
+* { padding: 1px initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { padding: 1px revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { padding: 1px unset; }
+#errors
+#expected
+| *
+#reset

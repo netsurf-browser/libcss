@@ -1779,5 +1779,194 @@
 |  border-bottom-color: #ffff0000 !important
 #reset
 
+#data
+* { border: thin initial; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { border: thin revert; }
+#errors
+#expected
+| *
+#reset
 
+#data
+* { border: thin unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-top: thin initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-top: thin revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-top: thin unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-color: red initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-color: red revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-color: red unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-style: solid initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-style: solid revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-style: solid unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-width: thin initial; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-width: thin revert; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border-width: thin unset; }
+#errors
+#expected
+| *
+#reset
+
+#data
+* { border: initial; }
+#errors
+#expected
+| *
+|  border-top-color: initial
+|  border-top-style: initial
+|  border-top-width: initial
+|  border-right-color: initial
+|  border-right-style: initial
+|  border-right-width: initial
+|  border-bottom-color: initial
+|  border-bottom-style: initial
+|  border-bottom-width: initial
+|  border-left-color: initial
+|  border-left-style: initial
+|  border-left-width: initial
+#reset
+
+#data
+* { border: revert; }
+#errors
+#expected
+| *
+|  border-top-color: revert
+|  border-top-style: revert
+|  border-top-width: revert
+|  border-right-color: revert
+|  border-right-style: revert
+|  border-right-width: revert
+|  border-bottom-color: revert
+|  border-bottom-style: revert
+|  border-bottom-width: revert
+|  border-left-color: revert
+|  border-left-style: revert
+|  border-left-width: revert
+#reset
+
+#data
+* { border: unset; }
+#errors
+#expected
+| *
+|  border-top-color: unset
+|  border-top-style: unset
+|  border-top-width: unset
+|  border-right-color: unset
+|  border-right-style: unset
+|  border-right-width: unset
+|  border-bottom-color: unset
+|  border-bottom-style: unset
+|  border-bottom-width: unset
+|  border-left-color: unset
+|  border-left-style: unset
+|  border-left-width: unset
+#reset
+
+#data
+* { border-left: initial; }
+#errors
+#expected
+| *
+|  border-left-color: initial
+|  border-left-style: initial
+|  border-left-width: initial
+#reset
+
+#data
+* { border-left: revert; }
+#errors
+#expected
+| *
+|  border-left-color: revert
+|  border-left-style: revert
+|  border-left-width: revert
+#reset
+
+#data
+* { border-left: unset; }
+#errors
+#expected
+| *
+|  border-left-color: unset
+|  border-left-style: unset
+|  border-left-width: unset
+#reset
