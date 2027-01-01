@@ -1833,3 +1833,27 @@
 #expected
 | *
 #reset
+
+## start and end are parsed as flex-start and flex-end
+
+#data
+* { align-content: start; align-items: start; align-self: start; justify-content: start; }
+#errors
+#expected
+| *
+|  align-content: flex-start
+|  align-items: flex-start
+|  align-self: flex-start
+|  justify-content: flex-start
+#reset
+
+#data
+* { align-content: end; align-items: end; align-self: end; justify-content: end; }
+#errors
+#expected
+| *
+|  align-content: flex-end
+|  align-items: flex-end
+|  align-self: flex-end
+|  justify-content: flex-end
+#reset
