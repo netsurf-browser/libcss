@@ -2526,16 +2526,16 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 		if (error != CSS_OK)
 			return error;
 
-		if (is_root == false &&
-				detail->qname.name == ctx->str.first_child) {
+		/* The root element has no siblings, so it is the first, last
+		 * and only one among them */
+		if (detail->qname.name == ctx->str.first_child) {
 			int32_t num_before = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
 					node, false, false, &num_before);
 			if (error == CSS_OK)
 				*match = (num_before == 0);
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.nth_child) {
+		} else if (detail->qname.name == ctx->str.nth_child) {
 			int32_t num_before = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
@@ -2546,8 +2546,7 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 
 				*match = match_nth(a, b, num_before + 1);
 			}
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.nth_last_child) {
+		} else if (detail->qname.name == ctx->str.nth_last_child) {
 			int32_t num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
@@ -2558,8 +2557,7 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 
 				*match = match_nth(a, b, num_after + 1);
 			}
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.nth_of_type) {
+		} else if (detail->qname.name == ctx->str.nth_of_type) {
 			int32_t num_before = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
@@ -2570,8 +2568,7 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 
 				*match = match_nth(a, b, num_before + 1);
 			}
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.nth_last_of_type) {
+		} else if (detail->qname.name == ctx->str.nth_last_of_type) {
 			int32_t num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
@@ -2582,32 +2579,28 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 
 				*match = match_nth(a, b, num_after + 1);
 			}
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.last_child) {
+		} else if (detail->qname.name == ctx->str.last_child) {
 			int32_t num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
 					node, false, true, &num_after);
 			if (error == CSS_OK)
 				*match = (num_after == 0);
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.first_of_type) {
+		} else if (detail->qname.name == ctx->str.first_of_type) {
 			int32_t num_before = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
 					node, true, false, &num_before);
 			if (error == CSS_OK)
 				*match = (num_before == 0);
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.last_of_type) {
+		} else if (detail->qname.name == ctx->str.last_of_type) {
 			int32_t num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
 					node, true, true, &num_after);
 			if (error == CSS_OK)
 				*match = (num_after == 0);
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.only_child) {
+		} else if (detail->qname.name == ctx->str.only_child) {
 			int32_t num_before = 0, num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
@@ -2620,8 +2613,7 @@ css_error match_detail(css_select_ctx *ctx, void *node,
 					*match = (num_before == 0) &&
 							(num_after == 0);
 			}
-		} else if (is_root == false &&
-				detail->qname.name == ctx->str.only_of_type) {
+		} else if (detail->qname.name == ctx->str.only_of_type) {
 			int32_t num_before = 0, num_after = 0;
 
 			error = state->handler->node_count_siblings(state->pw,
