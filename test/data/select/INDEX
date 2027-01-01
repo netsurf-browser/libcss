@@ -8,3 +8,4 @@ calc.dat		Tests involving calc
 counter.dat		counter-increment/counter-reset named counters
 gap.dat			Gap property tests
 inline-style.dat	Inline style cascade order
+root.dat		Structural pseudo-classes on the root element
