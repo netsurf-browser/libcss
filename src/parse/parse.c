@@ -98,6 +98,8 @@ struct css_parser
 	const css_token *pushback;	/**< Push back buffer */
 
 	bool parseError;		/**< A parse error has occurred */
+	bool nestedRule;		/**< A declaration was a nested rule */
+	bool nesting;			/**< Rules nest in declaration lists */
 	parserutils_stack *open_items;	/**< Stack of open brackets */
 
 	bool last_was_ws;		/**< Last token was whitespace */
@@ -479,6 +481,9 @@ css_error css__parser_create_internal(const char *charset,
 	p->quirks = false;
 	p->pushback = NULL;
 	p->parseError = false;
+	p->nestedRule = false;
+	/* A style attribute holds declarations only (CSS Style Attributes) */
+	p->nesting = initial.state != sInlineStyle;
 	p->event = NULL;
 	p->last_was_ws = false;
 	p->event_pw = NULL;
@@ -1616,20 +1621,26 @@ css_error parseDeclList(css_parser *parser)
 				lwc_string_length(token->idata) != 1 ||
 				(lwc_string_data(token->idata)[0] != '}' &&
 				lwc_string_data(token->idata)[0] != ';')) {
-			/* Should never happen */
-			assert(0 && "Expected ; or  }");
-		}
+			/* A nested rule ends at its '}', and the next
+			 * declaration follows it with no ';' between */
+			assert(parser->nestedRule && "Expected ; or  }");
 
-		if (lwc_string_data(token->idata)[0] == '}') {
+			error = pushBack(parser, token);
+			if (error != CSS_OK)
+				return error;
+		} else if (lwc_string_data(token->idata)[0] == '}') {
+			parser->nestedRule = false;
+
 			error = pushBack(parser, token);
 			if (error != CSS_OK)
 				return error;
 
 			return done(parser);
-		} else {
-			/* ; */
-			state->substate = WS;
 		}
+
+		/* ';', or the declaration after a nested rule */
+		parser->nestedRule = false;
+		state->substate = WS;
 
 		/* Fall through */
 	case WS:
@@ -1713,7 +1724,12 @@ css_error parseProperty(css_parser *parser)
 		}
 
 		if (token->type != CSS_TOKEN_IDENT) {
-			/* parse error */
+			/* parse error, leave the token to the recovery,
+			 * which has to see a '{' to balance it */
+			error = pushBack(parser, token);
+			if (error != CSS_OK)
+				return error;
+
 			parser->parseError = true;
 
 			return done(parser);
@@ -1856,14 +1872,15 @@ css_error parseValue(css_parser *parser)
 		} else if (token->type == CSS_TOKEN_CHAR &&
 				lwc_string_length(token->idata) == 1 &&
 				lwc_string_data(token->idata)[0] == '{') {
-			/* Grammar ambiguity. Assume block. */
-			parser_state to = { sBlock, Initial };
-
+			/* No property takes a block, so this is a nested
+			 * rule. See parseMalformedDeclaration() */
 			error = pushBack(parser, token);
 			if (error != CSS_OK)
 				return error;
 
-			return transitionNoRet(parser, to);
+			parser->parseError = true;
+
+			return done(parser);
 		} else {
 			parser_state to = { sAny, Initial };
 
@@ -2144,7 +2161,13 @@ css_error parseMalformedDeclaration(css_parser *parser)
 	css_error error;
 
 	/* Malformed declaration: read everything up to the next ; or }
-	 * We must ensure that pairs of {}, (), [], are balanced */
+	 * We must ensure that pairs of {}, (), [], are balanced
+	 *
+	 * Or up to the end of its first {} block, in which case it is a
+	 * nested rule (CSS Syntax 3, "consume a block's contents"). These
+	 * are not supported, so it is dropped, but the declarations after
+	 * it are not. A style attribute can't contain nested rules.
+	 */
 
 	switch (state->substate) {
 	case Initial:
@@ -2218,6 +2241,12 @@ css_error parseMalformedDeclaration(css_parser *parser)
 			if (match != NULL && *match == want) {
 				parserutils_stack_pop(
 					parser->open_items, NULL);
+				if (want == '{' && parser->nesting &&
+						parserutils_stack_get_current(
+						parser->open_items) == NULL) {
+					parser->nestedRule = true;
+					break;
+				}
 			} else if (want == 0) {
 				parserutils_stack_push(parser->open_items,
 						&data[0]);
@@ -2225,10 +2254,13 @@ css_error parseMalformedDeclaration(css_parser *parser)
 		}
 	}
 
-	/* Push the last token (';', '}' or EOF) back */
-	error = pushBack(parser, token);
-	if (error != CSS_OK)
-		return error;
+	/* Push the last token (';', '}' or EOF) back, unless it closed
+	 * a nested rule */
+	if (!parser->nestedRule) {
+		error = pushBack(parser, token);
+		if (error != CSS_OK)
+			return error;
+	}
 
 	/* Discard the tokens we've read */
 	discard_tokens(parser);

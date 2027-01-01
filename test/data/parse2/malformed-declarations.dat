@@ -122,3 +122,47 @@
 |  clear: both
 #reset
 
+
+## Nested rules are dropped, the declarations around them are not
+
+#data
+p { a:hover { color: blue } }
+#errors
+#expected
+| p
+#reset
+
+#data
+p { top: 1em; a:hover { color: blue } color: green }
+#errors
+#expected
+| p
+|  top: 1em
+|  color: #ff008000
+#reset
+
+#data
+p { &:hover { color: blue } color: green }
+#errors
+#expected
+| p
+|  color: #ff008000
+#reset
+
+#data
+p { a { b { color: blue } top: 1em } color: green }
+#errors
+#expected
+| p
+|  color: #ff008000
+#reset
+
+#data
+p { { color: blue } color: green } q { color: red }
+#errors
+#expected
+| p
+|  color: #ff008000
+| q
+|  color: #ffff0000
+#reset
