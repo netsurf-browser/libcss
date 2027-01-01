@@ -1362,6 +1362,9 @@ css_error parsePseudo(css_language *c, const parserutils_vector *vector,
 	if (lut_idx == N_ELEMENTS(pseudo_lut))
 		return CSS_INVALID;
 
+	/* Selection compares the name by pointer, use the canonical spelling */
+	qname.name = c->strings[pseudo_lut[lut_idx].index];
+
 	/* Required a pseudo element, but didn't find one: invalid */
 	if (require_element && type != CSS_SELECTOR_PSEUDO_ELEMENT)
 		return CSS_INVALID;

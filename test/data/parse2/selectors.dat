@@ -22,3 +22,13 @@ E:first-letter > B {}
 #expected
 #reset
 
+
+## Pseudo names are case insensitive
+
+#data
+p:FiRSt-LiNe, p::bEfOre, a:HOver, p:Nth-Child(2n+1) { color: red }
+#errors
+#expected
+| p:first-line, p:before, a:hover, p:nth-child(2n+1)
+|  color: #ffff0000
+#reset
