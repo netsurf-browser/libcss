@@ -479,6 +479,8 @@ const stringmap_entry stringmap[LAST_KNOWN] = {
 	SMAP("inline-flex"),
 	SMAP("flex-start"),
 	SMAP("flex-end"),
+	SMAP("start"),
+	SMAP("end"),
 	SMAP("space-between"),
 	SMAP("space-around"),
 	SMAP("space-evenly"),
