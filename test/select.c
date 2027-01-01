@@ -809,9 +809,12 @@ static css_error get_libcss_node_data(void *pw, void *n,
 	return CSS_OK;
 }
 
+/** Device DPI for tests that don't have a #dpi directive. */
+#define DEFAULT_DPI 96
+
 static css_unit_ctx unit_ctx = {
 	.font_size_default = 16 * (1 << CSS_RADIX_POINT),
-	.device_dpi = 96 * (1 << CSS_RADIX_POINT),
+	.device_dpi = DEFAULT_DPI * (1 << CSS_RADIX_POINT),
 	.viewport_width = 1024 * (1 << CSS_RADIX_POINT),
 	.viewport_height = 480 * (1 << CSS_RADIX_POINT),
 };
@@ -1147,6 +1150,33 @@ static void css__parse_tree(line_ctx *ctx, const char *data, size_t len)
 	}
 }
 
+static void css__parse_dpi(const char *data, size_t len)
+{
+	const char *p = data;
+	const char *end = data + len;
+	int dpi = 0;
+
+	/* <integer> */
+
+	/* Consume any leading whitespace */
+	while (p < end && isspace(*p))
+		p++;
+
+	while (p < end && isdigit(*p)) {
+		dpi = dpi * 10 + (*p - '0');
+		assert(dpi <= FIXTOINT(F_MAX) && "DPI too large");
+		p++;
+	}
+
+	/* Consume any trailing whitespace */
+	while (p < end && isspace(*p))
+		p++;
+
+	assert(p == end && dpi > 0 && "Expected positive integer DPI");
+
+	unit_ctx.device_dpi = INTTOFIX(dpi);
+}
+
 static void css__parse_expected(line_ctx *ctx, const char *data, size_t len)
 {
 	while (ctx->expused + len >= ctx->explen) {
@@ -1469,6 +1499,9 @@ static void run_test(line_ctx *ctx, const char *exp, size_t explen)
 	ctx->sheets = NULL;
 	ctx->target = NULL;
 
+	/* Any #dpi directive only applies to a single test */
+	unit_ctx.device_dpi = INTTOFIX(DEFAULT_DPI);
+
 	free(buf);
 
 	printf("Test %d: PASS\n", testnum);
@@ -1571,6 +1604,10 @@ static bool handle_line(const char *data, size_t datalen, void *pw)
 				ctx->insheet = false;
 				ctx->inerrors = false;
 				ctx->inexp = false;
+			} else if (strncasecmp(data+1, "dpi", 3) == 0) {
+				/* Optional device DPI for the next test;
+				 * must come before its #tree */
+				css__parse_dpi(data + 4, datalen - 4);
 			}
 		}
 	} else {
