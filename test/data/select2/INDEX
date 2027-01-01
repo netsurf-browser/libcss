@@ -6,3 +6,4 @@ calc.dat		Tests involving calc
 units.dat		Length units resolved to pixels
 media.dat		Media queries with length units
 border.dat		Border widths resolved to device pixels
+dpi.dat			Lengths resolved at different device DPIs
